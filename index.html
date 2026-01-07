@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis 15 Años · Luz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --champagne: #e6d3a3;
+      --black: #000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.85);
+      border: 1px solid rgba(230,211,163,0.35);
+      border-radius: 24px;
+      padding: 42px 28px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      animation: fadeUp 1.4s ease forwards;
+      box-shadow: 0 0 40px rgba(230,211,163,0.12);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtitle {
+      letter-spacing: 4px;
+      font-size: 0.75rem;
+      color: var(--champagne);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin: 0;
+      color: var(--champagne);
+    }
+
+    .gold-line {
+      width: 70px;
+      height: 2px;
+      margin: 20px auto;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { opacity: .3; }
+      50% { opacity: 1; }
+      100% { opacity: .3; }
+    }
+
+    .details {
+      line-height: 1.9;
+      font-size: 1rem;
+      margin-top: 12px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .time-box {
+      border: 1px solid rgba(230,211,163,0.4);
+      border-radius: 14px;
+      padding: 10px 12px;
+      min-width: 65px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--champagne);
+      font-weight: 500;
+    }
+
+    .time-box small {
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      color: #ccc;
+    }
+
+    .buttons {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: all .3s ease;
+    }
+
+    .btn-location {
+      border: 1px solid var(--champagne);
+      color: var(--champagne);
+    }
+
+    .btn-location:hover {
+      background: var(--champagne);
+      color: #000;
+    }
+
+    .btn-whatsapp {
+      background: var(--champagne);
+      color: #000;
+      font-weight: 500;
+    }
+
+    .btn-whatsapp:hover {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="subtitle">MIS 15 AÑOS</div>
+    <h1>Luz</h1>
+
+    <div class="gold-line"></div>
+
+    <div class="details">
+      📅 7 de febrero<br>
+      ⏰ 20:00 hs
+    </div>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">--</span>
+        <small>DÍAS</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">--</span>
+        <small>HS</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">--</span>
+        <small>MIN</small>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a class="btn btn-location" href="https://maps.app.goo.gl/oCphB4T2MbKcoXFz6" target="_blank">
+        VER UBICACIÓN
+      </a>
+
+      <a class="btn btn-whatsapp" href="https://wa.me/549XXXXXXXXXX?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Luz%20✨" target="_blank">
+        CONFIRMAR ASISTENCIA
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const eventDate = new Date("2026-02-07T20:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance > 0) {
+        document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      }
+    }, 1000);
+  </script>
+
+</body>
+  </html>
